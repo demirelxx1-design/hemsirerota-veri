@@ -20,6 +20,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Install PDF reader
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Test parser
@@ -33,5 +36,15 @@ jobs:
           git add public/feed.json public/status.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update public source data'
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "Concurrent data changes; refusing to overwrite."
+                exit 1
+              fi
+              if git push origin HEAD:main; then exit 0; fi
+            done
+            echo "Could not publish after three attempts."
+            exit 1
           fi
