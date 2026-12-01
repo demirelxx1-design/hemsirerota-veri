@@ -1,137 +1,92 @@
 {
-  "checked": "2026-12-01T11:09:27.323380+00:00",
+  "checked": "2026-12-01T11:18:36.271066+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
       "sha256": "2aff860c08fb15332cbf9ab6ee669565aae811c9df50de3aee0a396caeb60842",
-      "state": "baseline"
+      "state": "unchanged"
     },
     "ÖSYM KPSS": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
       "sha256": "9be027e438b90394a5899548b8b060e7dc1fe09a3e952e7ec6314341703f0641",
-      "state": "baseline"
+      "state": "unchanged"
     },
     "ÖSYM sayısal bilgiler": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Menu/341",
       "sha256": "847c823efe9dd9bff1f0baf88b8722b9dde59b98562610f832a33804da5e72a9",
-      "state": "baseline"
+      "state": "unchanged"
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
       "sha256": "90b6469b3b1494ebae50488fb1a7f9eb94cb899a276ab95f7f8faad393f0c662",
-      "state": "baseline"
+      "state": "unchanged"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "943c581a018b4b55963e23fbc8846db6ac08b54e64333747a6151cb0f75c75d3",
-      "state": "baseline"
+      "sha256": "31831aaee7463009558c49ed1de4d4ef53f9e7c6b687c11c6e2391b686ac3ea3",
+      "state": "changed"
     },
     "BETAM": {
       "url": "https://betam.bahcesehir.edu.tr/",
       "sha256": "33bec3804ec9e84aabed4e9521eecfbf311ef20b8f980057f0536d03bc8b5959",
-      "state": "baseline"
+      "state": "unreachable",
+      "error": "<urlopen error timed out>"
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
       "sha256": "bbb1ee325d28d19e69040deff81cb9d9b8a8c097376942cec82b8e5c4713ba4f",
-      "state": "baseline"
+      "state": "unchanged"
     },
     "Endeksa": {
       "url": "https://www.endeksa.com/",
       "sha256": "731c7589e908c95f8f00919bfe477f94889bdec6032673b70a66ff9b85ed50ef",
-      "state": "baseline"
+      "state": "unchanged"
     },
     "HEP-SEN": {
       "url": "https://hepsen.org.tr/",
       "sha256": "ed609443402cadeebe885dfe31b075bb35cc23eee7583476ffd809c1270cb576",
+      "state": "unchanged"
+    },
+    "TCMB TÜFE": {
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
+      "sha256": "ea88aaf0c63d21f6697919abce91dd1ae46a2516004e9eb487369e13f510b863",
       "state": "baseline"
+    },
+    "BETAM kira raporları": {
+      "url": "https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/",
+      "state": "unreachable",
+      "error": "<urlopen error timed out>"
     }
   },
   "candidates": [
     {
-      "url": "https://www.osym.gov.tr/kpss-20175-saglik-bakanligi-ve-bagli-kuruluslarinin-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Kaynak izinli değil"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss20113-saglik-bakanligi-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarindaki-en-kucuk-ve-en-buyuk-puanlar",
-      "state": "review-required",
-      "error": "Hemşire kaydı yok"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss20119-saglik-bakanligi-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarindaki-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Hemşire kaydı yok"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss20153-saglik-bakanligi-ve-bagli-kuruluslarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Kaynak izinli değil"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss20173-saglik-bakanligi-ve-turkiye-kamu-hastaneleri-kurumu-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Kaynak izinli değil"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss20184-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Kaynak izinli değil"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss20185-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Kaynak izinli değil"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss20194-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Kaynak izinli değil"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss20197-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Kaynak izinli değil"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss202011-saglik-bakanligi-kadrolarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Kaynak izinli değil"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss202014-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Kaynak izinli değil"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss20204-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Kaynak izinli değil"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss20205-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Kaynak izinli değil"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss20208-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Kaynak izinli değil"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss202110-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Satır bütünlüğü veya il hatası"
-    },
-    {
-      "url": "https://www.osym.gov.tr/kpss20245-saglik-bakanliginin-sozlesmeli-saglik-personeli-pozisyonlarinin-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
-      "state": "review-required",
-      "error": "Remote end closed connection without response"
-    },
-    {
       "url": "https://veriportali.tuik.gov.tr/tr/press/58291",
       "state": "cpi-review-required",
       "error": "TÜFE başlığı bulunamadı"
+    },
+    {
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
+      "state": "cpi-review-required",
+      "error": "TCMB oran biçimi değişmiş"
+    },
+    {
+      "url": "https://betam.bahcesehir.edu.tr/2026/11/sahibindex-kiralik-konut-piyasasi-gorunumu-kasim-2026/",
+      "state": "rent-review-required",
+      "error": "<urlopen error timed out>"
     }
-  ]
+  ],
+  "osym": {
+    "state": "checked",
+    "new_candidate_pages": 0,
+    "paired_pages": 0,
+    "baseline": "2025/5"
+  },
+  "cpi": {
+    "state": "review-required",
+    "reason": "Kaynaklardan doğrulanmış oran okunamadı"
+  },
+  "rent": {
+    "state": "review-required",
+    "reason": "BETAM fiyatları okunamadı; eski değerler korundu"
+  }
 }
