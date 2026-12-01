@@ -5,7 +5,11 @@ ROOT=pathlib.Path(__file__).resolve().parent
 FEED=ROOT/'public/feed.json'
 STATE=ROOT/'public/status.json'
 SOURCES={'ÖSYM':'https://www.osym.gov.tr/','ÖSYM KPSS':'https://www.osym.gov.tr/SinavGrubu/Index/3','ÖSYM sayısal bilgiler':'https://www.osym.gov.tr/SinavGrubu/Menu/341','YHGM':'https://yhgm.saglik.gov.tr/','TÜİK':'https://veriportali.tuik.gov.tr/bulten/','BETAM':'https://betam.bahcesehir.edu.tr/','AtamaRehberi':'https://atamarehberi.com/atama-puanlari/hemsire/','Endeksa':'https://www.endeksa.com/','HEP-SEN':'https://hepsen.org.tr/'}
-HOSTS={urllib.parse.urlsplit(s).hostname for s in SOURCES.values()}|{'dokuman.osym.gov.tr','osym.gov.tr'}
+TCMB_CPI='https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri'
+SOURCES['TCMB TÜFE']=TCMB_CPI
+SOURCES['BETAM kira raporları']='https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/'
+HOSTS={urllib.parse.urlsplit(s).hostname for s in SOURCES.values()}|{'dokuman.osym.gov.tr','osym.gov.tr','tcmb.gov.tr'}
+BASELINE='2025/5'
 SEED='https://www.osym.gov.tr/kpss20255-saglik-bakanliginin-sozlesmeli-saglik-personeli-pozisyonlarinin-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler'
 class Redirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,req,fp,code,msg,headers,newurl):
@@ -38,6 +42,22 @@ def period(s):
  if not m:raise ValueError('Dönem başlığı okunamadı')
  return f'{m[1]}/{int(m[2])}'
 def pk(p):return tuple(map(int,p.split('/')))
+def candidate_period(value):
+ # Official URLs use either KPSS-2026/2, kpss20262 or kpss-20262.
+ m=re.search(r'kpss[\s-]*(20\d{2})[/\s-]*(\d{1,2})(?!\d)',norm(value))
+ return f'{m[1]}/{int(m[2])}' if m else None
+def is_new_candidate(url,label=''):
+ p=candidate_period(label) or candidate_period(url)
+ return p is None or pk(p)>pk(BASELINE)
+def candidate_key(url):
+ p=candidate_period(url)
+ return (p is not None,pk(p) if p else (0,0),url)
+def pdf_branch(label):
+ label=norm(label)
+ if 'ortaogretim' in label:return 'orta'
+ if re.search(r'on[\s_-]*lisans',label):return None
+ if 'lisans' in label:return 'lisans'
+ return None
 ROW=re.compile(r'^\s*(\d{9})\s+(.+?)\s{2,}HEMŞİRE\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d{1,3},\d{5})\s+(\d{1,3},\d{5})\s*$')
 CITIES='Adana,Adıyaman,Afyonkarahisar,Ağrı,Aksaray,Amasya,Ankara,Antalya,Ardahan,Artvin,Aydın,Balıkesir,Bartın,Batman,Bayburt,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Düzce,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Iğdır,Isparta,İstanbul,İzmir,Kahramanmaraş,Karabük,Karaman,Kars,Kastamonu,Kayseri,Kırıkkale,Kırklareli,Kırşehir,Kilis,Kocaeli,Konya,Kütahya,Malatya,Manisa,Mardin,Mersin,Muğla,Muş,Nevşehir,Niğde,Ordu,Osmaniye,Rize,Sakarya,Samsun,Şanlıurfa,Siirt,Sinop,Sivas,Şırnak,Tekirdağ,Tokat,Trabzon,Tunceli,Uşak,Van,Yalova,Yozgat,Zonguldak'.split(',')
 CITY={norm(c):c for c in CITIES}
@@ -86,35 +106,84 @@ def parse_cpi(raw,url):
  h=m.group(0); a,b=h.split('aylik',1); annual=-abs(annual) if 'azaldi' in a else annual;monthly=-abs(monthly) if 'azaldi' in b else monthly
  return {'period':f'{title[2]}-{MONTHS[title[1]]:02d}','annual':annual,'monthly':monthly,'url':url}
 
-def update_cpi(feed,status,raw=None):
- urls={CPI_SEED}
+class TableRows(HTMLParser):
+ def __init__(self):super().__init__();self.tables=[];self.table=None;self.row=None;self.cell=None
+ def handle_starttag(self,tag,attrs):
+  if tag=='table':self.table=[]
+  elif tag=='tr' and self.table is not None:self.row=[]
+  elif tag in ('td','th') and self.row is not None:self.cell=[]
+ def handle_data(self,data):
+  if self.cell is not None:self.cell.append(data)
+ def handle_endtag(self,tag):
+  if tag in ('td','th') and self.cell is not None and self.row is not None:self.row.append(' '.join(' '.join(self.cell).split()));self.cell=None
+  elif tag=='tr' and self.row is not None and self.table is not None:self.table.append(self.row);self.row=None
+  elif tag=='table' and self.table is not None:self.tables.append(self.table);self.table=None;self.row=None;self.cell=None
+def parse_tcmb(raw,url=TCMB_CPI,today=None):
+ parser=TableRows();parser.feed(raw.decode('utf8',errors='strict')); today=today or datetime.date.today(); found={}
+ for table in parser.tables:
+  header=False
+  for row in table:
+   if len(row)!=3:continue
+   h=[norm(c) for c in row]
+   if ('ay' in h[0] and 'yil' in h[0] and 'tufe' in h[1] and 'yillik' in h[1] and 'tufe' in h[2] and 'aylik' in h[2]):header=True;continue
+   if not header:continue
+   d=re.fullmatch(r'(0[1-9]|1[0-2])\s*-\s*(20\d{2})',row[0])
+   if not d:continue
+   if not all(re.fullmatch(r'[+-]?\d{1,4}[.,]\d{2}',x) for x in row[1:]):raise ValueError('TCMB oran biçimi değişmiş')
+   period=f'{d[2]}-{d[1]}';annual,monthly=[float(x.replace(',','.')) for x in row[1:]]
+   if period>=today.strftime('%Y-%m') or min(annual,monthly)<=-100:raise ValueError('Geçersiz TÜFE dönemi veya oranı')
+   value={'period':period,'annual':annual,'monthly':monthly,'url':url,'source':'TÜİK (TCMB resmî tablosu)'}
+   if period in found and found[period]!=value:raise ValueError('Çelişkili TCMB kaydı')
+   found[period]=value
+ if not found:raise ValueError('TCMB TÜFE tablosu bulunamadı')
+ return found[max(found)]
+
+def update_cpi(feed,status,raw=None,tcmb_raw=None):
+ urls={CPI_SEED}; results=[]
  if raw:
   for u,l in links(raw,SOURCES['TÜİK']):
-   if urllib.parse.urlsplit(u).hostname=='veriportali.tuik.gov.tr' and ('tuketici fiyat endeksi' in l or 'tuketici-fiyat-endeksi' in l) and ('/press/' in u or '/Bulten/Index' in u):urls.add(u)
+   if urllib.parse.urlsplit(u).hostname=='veriportali.tuik.gov.tr' and ('tuketici fiyat endeksi' in l or 'tuketici-fiyat-endeksi' in l) and ('/press/' in u or '/bulten/index' in u.lower()):urls.add(u)
  for u in sorted(urls)[:12]:
   try:
    v=parse_cpi(fetch(u,8_000_000),u)
-   if v['period']>feed.get('cpi',{}).get('period',''):feed['cpi']=v
+   results.append(v)
   except Exception as e:status['candidates'].append({'url':u,'state':'cpi-review-required','error':str(e)[:180]})
 
+ try:
+  results.append(parse_tcmb(tcmb_raw if tcmb_raw is not None else fetch(TCMB_CPI,8_000_000)))
+ except Exception as e:status['candidates'].append({'url':TCMB_CPI,'state':'cpi-review-required','error':str(e)[:180]})
+ if not results:
+  status['cpi']={'state':'review-required','reason':'Kaynaklardan doğrulanmış oran okunamadı'};return
+ latest=max(v['period'] for v in results)
+ current=[v for v in results if v['period']==latest]
+ if len({(v['annual'],v['monthly']) for v in current})!=1:
+  status['cpi']={'state':'review-required','reason':'Resmî kaynaklar arasında oran farkı'};return
+ value=current[0]
+ previous=feed.get('cpi',{})
+ if latest>previous.get('period',''):feed['cpi']=value
+ elif latest==previous.get('period') and (previous.get('annual'),previous.get('monthly'))!=(value['annual'],value['monthly']):
+  status['cpi']={'state':'review-required','reason':'Aynı dönemde oran değişti; eski değer korundu'};return
+ status['cpi']={'state':'verified','period':feed.get('cpi',value)['period'],'url':feed.get('cpi',value)['url']}
+
 def run():
- feed=load(FEED,{'schema':1,'periods':[]}); old=load(STATE,{}); status={'checked':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':{},'candidates':[]}; candidates={SEED}; pages={}; tuik_raw=None
+ feed=load(FEED,{'schema':1,'periods':[]}); old=load(STATE,{}); status={'checked':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':{},'candidates':[]}; candidates=set(); pages={}; tuik_raw=None;tcmb_raw=None
  for name,url in SOURCES.items():
   try:
    raw=fetch(url,8_000_000); h=hashlib.sha256(raw).hexdigest();prev=old.get('sources',{}).get(name,{}).get('sha256');status['sources'][name]={'url':url,'sha256':h,'state':'changed' if prev and prev!=h else 'unchanged' if prev else 'baseline'}
    if name=='TÜİK':tuik_raw=raw
+   if name=='TCMB TÜFE':tcmb_raw=raw
    if name.startswith('ÖSYM'):
     for link,label in links(raw,url):
-     if 'kpss' in label and 'saglik' in label and 'yerlestirme' in label and ('sonuc' in label or 'sayisal' in label) and urllib.parse.urlsplit(link).hostname in {'www.osym.gov.tr','osym.gov.tr'}:candidates.add(link)
+     if 'kpss' in label and 'saglik' in label and 'yerlestirme' in label and ('sonuc' in label or 'sayisal' in label) and urllib.parse.urlsplit(link).hostname in {'www.osym.gov.tr','osym.gov.tr'} and is_new_candidate(link,label):candidates.add(link)
   except Exception as e:status['sources'][name]={**old.get('sources',{}).get(name,{}),'url':url,'state':'unreachable','error':str(e)[:180]}
- for url in sorted(candidates)[:35]:
+ for url in sorted(candidates,key=candidate_key,reverse=True)[:35]:
   try:
    raw=fetch(url,8_000_000); a=links(raw,url); pdfs={}
    for link,label in a:
     if urllib.parse.urlsplit(link).hostname=='dokuman.osym.gov.tr' and '.pdf' in link.lower() and ('minmax' in label or 'en kucuk' in label):
-     b='orta' if 'ortaogretim' in label else 'lisans' if 'lisans' in label and 'on lisans' not in label and 'onlisans' not in label else None
+     b=pdf_branch(label)
      if b:pdfs[b]=link
-    elif 'sayisal bilgi' in label and 'saglik' in label and urllib.parse.urlsplit(link).hostname in {'www.osym.gov.tr','osym.gov.tr'}:pages[link]=True
+    elif 'sayisal bilgi' in label and 'saglik' in label and urllib.parse.urlsplit(link).hostname in {'www.osym.gov.tr','osym.gov.tr'} and is_new_candidate(link,label):pages[link]=True
    if len(pdfs)==2:pages[url]=pdfs
   except Exception as e:status['candidates'].append({'url':url,'state':'unreachable','error':str(e)[:180]})
  for url,v in list(pages.items()):
@@ -123,18 +192,18 @@ def run():
     a=links(fetch(url,8_000_000),url); v={}
     for link,label in a:
      if urllib.parse.urlsplit(link).hostname=='dokuman.osym.gov.tr' and '.pdf' in link.lower() and ('minmax' in label or 'en kucuk' in label):
-      b='orta' if 'ortaogretim' in label else 'lisans' if 'lisans' in label and 'on lisans' not in label and 'onlisans' not in label else None
+      b=pdf_branch(label)
       if b:v[b]=link
    except Exception:continue
   if len(v)!=2:continue
   try:
    # Skip historic periods already shipped in APK, and existing feed periods.
-   if '20255' in url or any(x['page']==url for x in feed['periods']):continue
+   if not is_new_candidate(url) or any(x['page']==url for x in feed['periods']):continue
    p1,r1=parse_pdf(fetch(v['lisans']),'lisans',v['lisans']);p2,r2=parse_pdf(fetch(v['orta']),'orta',v['orta'])
-   if p1!=p2:raise ValueError('PDF dönemleri farklı')
-   if pk(p1)<=pk('2025/5') or any(x['period']==p1 for x in feed['periods']):continue
+   if p1!=p2 or (candidate_period(url) and candidate_period(url)!=p1):raise ValueError('PDF dönemleri farklı')
+   if pk(p1)<=pk(BASELINE) or any(x['period']==p1 for x in feed['periods']):continue
    feed['periods'].append({'period':p1,'page':url,'rows':r1+r2,'counts':{'lisans':len(r1),'orta':len(r2)},'quotas':{'lisans':sum(r['quota'] for r in r1),'orta':sum(r['quota'] for r in r2)}});status['candidates'].append({'url':url,'state':'published','period':p1})
   except Exception as e:status['candidates'].append({'url':url,'state':'review-required','error':str(e)[:180]})
- update_cpi(feed,status,tuik_raw);feed['periods'].sort(key=lambda x:pk(x['period']));save(FEED,feed);save(STATE,status)
+ status['osym']={'state':'checked','new_candidate_pages':len(candidates),'paired_pages':sum(isinstance(v,dict) and len(v)==2 for v in pages.values()),'baseline':BASELINE};update_cpi(feed,status,tuik_raw,tcmb_raw);feed['periods'].sort(key=lambda x:pk(x['period']));save(FEED,feed);save(STATE,status)
  print(json.dumps(status,ensure_ascii=False,indent=2))
 if __name__=='__main__':run()
