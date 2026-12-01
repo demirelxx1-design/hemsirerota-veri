@@ -165,13 +165,55 @@ def update_cpi(feed,status,raw=None,tcmb_raw=None):
   status['cpi']={'state':'review-required','reason':'Aynı dönemde oran değişti; eski değer korundu'};return
  status['cpi']={'state':'verified','period':feed.get('cpi',value)['period'],'url':feed.get('cpi',value)['url']}
 
+BETAM_SEED='https://betam.bahcesehir.edu.tr/2026/11/sahibindex-kiralik-konut-piyasasi-gorunumu-kasim-2026/'
+def visible(raw):
+ p=Text();p.feed(raw.decode('utf8',errors='strict'));return norm(' '.join(' '.join(p.parts).split())).replace('’',"'")
+def parse_betam(raw,url,today=None):
+ safe(url);today=today or datetime.date.today();t=visible(raw)
+ title=re.search(r'kiralik konut piyasasi gorunumu\s*[:–-]?\s*('+'|'.join(MONTHS)+r')\s+(20\d{2})',t)
+ if not title:raise ValueError('BETAM rapor başlığı bulunamadı')
+ report_year=int(title[2]);report_month=MONTHS[title[1]]
+ if not re.search(r'/'+str(report_year)+r'/'+f'{report_month:02d}'+r'/',urllib.parse.urlsplit(url).path):raise ValueError('BETAM başlığı ve adresi farklı')
+ y,m=(report_year-1,12) if report_month==1 else (report_year,report_month-1)
+ period=f'{y}-{m:02d}';report=f'{report_year}-{report_month:02d}'
+ if report>today.strftime('%Y-%m') or period>=today.strftime('%Y-%m'):raise ValueError('Gelecek tarihli kira verisi')
+ num=r'(\d{1,5}(?:[.,]\d{1,2})?)'
+ pattern=r'(?:cari ortalama m\s*\^?\s*2\s*kira fiyati|ortalama kiralik konut ilan m\s*\^?\s*2\s*(?:cari )?fiyati)\s*(?:ulke|turkiye)\s+genelinde\s*'+num+r'\s*tl\s*,\s*istanbul[\' ]*da\s*'+num+r'\s*tl\s*,\s*ankara[\' ]*da\s*'+num+r'\s*tl\s*,\s*(?:ve\s+)?izmir[\' ]*de\s*(?:ise\s*)?'+num+r'\s*tl'
+ matches=list(re.finditer(pattern,t))
+ if len(matches)!=1:raise ValueError('BETAM dört bölge için tek bir TL/m² satırı bulunamadı')
+ hit=matches[0];month=next(k for k,v in MONTHS.items() if v==m)
+ if not re.search(r'\b'+month+r"(?:\s+ayi|[' ](?:de|da|te|ta))",t[max(0,hit.start()-800):hit.start()]):raise ValueError('Kira referans ayı doğrulanamadı')
+ values=[float(x.replace(',','.')) for x in hit.groups()]
+ if any(not 0<x<=100000 for x in values):raise ValueError('Geçersiz kira oranı')
+ return {'period':period,'reportPeriod':report,'unit':'TRY/m2','sqm':dict(zip(['Türkiye','İstanbul','Ankara','İzmir'],values)),'url':url,'source':'BETAM / sahibindex'}
+def update_betam(feed,status,raw=None):
+ urls={BETAM_SEED}
+ if raw:
+  for u,label in links(raw,SOURCES['BETAM kira raporları']):
+   if urllib.parse.urlsplit(u).hostname=='betam.bahcesehir.edu.tr' and re.search(r'/20\d{2}/(?:0[1-9]|1[0-2])/',u) and 'kiralik-konut-piyasasi-gorunumu' in u:urls.add(u)
+ results=[]
+ for u in sorted(urls,reverse=True)[:6]:
+  try:results.append(parse_betam(fetch(u,8_000_000),u))
+  except Exception as e:status['candidates'].append({'url':u,'state':'rent-review-required','error':str(e)[:180]})
+ if not results:
+  status['rent']={'state':'review-required','reason':'BETAM fiyatları okunamadı; eski değerler korundu'};return
+ latest=max(x['period'] for x in results);group=[x for x in results if x['period']==latest]
+ if len({json.dumps(x['sqm'],sort_keys=True) for x in group})!=1:
+  status['rent']={'state':'review-required','reason':'Aynı dönem fiyatları çelişkili'};return
+ v=group[0];old=feed.get('betam',{})
+ if latest>old.get('period',''):feed['betam']=v
+ elif latest==old.get('period') and old.get('sqm')!=v['sqm']:
+  status['rent']={'state':'review-required','reason':'Aynı dönem fiyatları değişti; eski değerler korundu'};return
+ status['rent']={'state':'verified','period':feed.get('betam',v)['period'],'coverage':['Türkiye','İstanbul','Ankara','İzmir'],'otherSources':'monitor-only'}
+
 def run():
- feed=load(FEED,{'schema':1,'periods':[]}); old=load(STATE,{}); status={'checked':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':{},'candidates':[]}; candidates=set(); pages={}; tuik_raw=None;tcmb_raw=None
+ feed=load(FEED,{'schema':1,'periods':[]}); old=load(STATE,{}); status={'checked':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':{},'candidates':[]}; candidates=set(); pages={}; tuik_raw=None;tcmb_raw=None;betam_raw=None
  for name,url in SOURCES.items():
   try:
    raw=fetch(url,8_000_000); h=hashlib.sha256(raw).hexdigest();prev=old.get('sources',{}).get(name,{}).get('sha256');status['sources'][name]={'url':url,'sha256':h,'state':'changed' if prev and prev!=h else 'unchanged' if prev else 'baseline'}
    if name=='TÜİK':tuik_raw=raw
    if name=='TCMB TÜFE':tcmb_raw=raw
+   if name=='BETAM kira raporları':betam_raw=raw
    if name.startswith('ÖSYM'):
     for link,label in links(raw,url):
      if 'kpss' in label and 'saglik' in label and 'yerlestirme' in label and ('sonuc' in label or 'sayisal' in label) and urllib.parse.urlsplit(link).hostname in {'www.osym.gov.tr','osym.gov.tr'} and is_new_candidate(link,label):candidates.add(link)
@@ -204,6 +246,6 @@ def run():
    if pk(p1)<=pk(BASELINE) or any(x['period']==p1 for x in feed['periods']):continue
    feed['periods'].append({'period':p1,'page':url,'rows':r1+r2,'counts':{'lisans':len(r1),'orta':len(r2)},'quotas':{'lisans':sum(r['quota'] for r in r1),'orta':sum(r['quota'] for r in r2)}});status['candidates'].append({'url':url,'state':'published','period':p1})
   except Exception as e:status['candidates'].append({'url':url,'state':'review-required','error':str(e)[:180]})
- status['osym']={'state':'checked','new_candidate_pages':len(candidates),'paired_pages':sum(isinstance(v,dict) and len(v)==2 for v in pages.values()),'baseline':BASELINE};update_cpi(feed,status,tuik_raw,tcmb_raw);feed['periods'].sort(key=lambda x:pk(x['period']));save(FEED,feed);save(STATE,status)
+ status['osym']={'state':'checked','new_candidate_pages':len(candidates),'paired_pages':sum(isinstance(v,dict) and len(v)==2 for v in pages.values()),'baseline':BASELINE};update_cpi(feed,status,tuik_raw,tcmb_raw);update_betam(feed,status,betam_raw);feed['periods'].sort(key=lambda x:pk(x['period']));save(FEED,feed);save(STATE,status)
  print(json.dumps(status,ensure_ascii=False,indent=2))
 if __name__=='__main__':run()
