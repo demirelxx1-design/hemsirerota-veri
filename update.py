@@ -119,7 +119,7 @@ class TableRows(HTMLParser):
   elif tag=='tr' and self.row is not None and self.table is not None:self.table.append(self.row);self.row=None
   elif tag=='table' and self.table is not None:self.tables.append(self.table);self.table=None;self.row=None;self.cell=None
 def parse_tcmb(raw,url=TCMB_CPI,today=None):
- parser=TableRows();parser.feed(raw.decode('utf8',errors='strict')); today=today or datetime.date.today(); found={}
+ parser=TableRows();parser.feed(raw.decode('utf8',errors='strict'));today=today or datetime.date.today();found={}
  for table in parser.tables:
   header=False
   for row in table:
@@ -128,15 +128,20 @@ def parse_tcmb(raw,url=TCMB_CPI,today=None):
    if ('ay' in h[0] and 'yil' in h[0] and 'tufe' in h[1] and 'yillik' in h[1] and 'tufe' in h[2] and 'aylik' in h[2]):header=True;continue
    if not header:continue
    d=re.fullmatch(r'(0[1-9]|1[0-2])\s*-\s*(20\d{2})',row[0])
-   if not d:continue
-   if not all(re.fullmatch(r'[+-]?\d{1,4}[.,]\d{2}',x) for x in row[1:]):raise ValueError('TCMB oran biçimi değişmiş')
-   period=f'{d[2]}-{d[1]}';annual,monthly=[float(x.replace(',','.')) for x in row[1:]]
-   if period>=today.strftime('%Y-%m') or min(annual,monthly)<=-100:raise ValueError('Geçersiz TÜFE dönemi veya oranı')
-   value={'period':period,'annual':annual,'monthly':monthly,'url':url,'source':'TÜİK (TCMB resmî tablosu)'}
-   if period in found and found[period]!=value:raise ValueError('Çelişkili TCMB kaydı')
-   found[period]=value
+   if d:found.setdefault(f'{d[2]}-{d[1]}',[]).append(row[1:])
  if not found:raise ValueError('TCMB TÜFE tablosu bulunamadı')
- return found[max(found)]
+ period=max(found)
+ if period>=today.strftime('%Y-%m'):raise ValueError('Geçersiz TÜFE dönemi')
+ parsed=[]
+ for row in found[period]:
+  values=[x.strip().replace('−','-').replace('\u00a0',' ').strip('%').strip() for x in row]
+  if not all(re.fullmatch(r'[+-]?\d{1,4}(?:[.,]\d{1,4})?',x) for x in values):raise ValueError('TCMB son ay oran biçimi değişmiş')
+  annual,monthly=[float(x.replace(',','.')) for x in values]
+  if min(annual,monthly)<=-100 or max(annual,monthly)>999:raise ValueError('Geçersiz TÜFE oranı')
+  parsed.append((annual,monthly))
+ if len(set(parsed))!=1:raise ValueError('Çelişkili TCMB kaydı')
+ annual,monthly=parsed[0]
+ return {'period':period,'annual':annual,'monthly':monthly,'url':url,'source':'TÜİK (TCMB resmî tablosu)'}
 
 def update_cpi(feed,status,raw=None,tcmb_raw=None):
  urls={CPI_SEED}; results=[]
@@ -193,7 +198,10 @@ def update_betam(feed,status,raw=None):
    if urllib.parse.urlsplit(u).hostname=='betam.bahcesehir.edu.tr' and re.search(r'/20\d{2}/(?:0[1-9]|1[0-2])/',u) and 'kiralik-konut-piyasasi-gorunumu' in u:urls.add(u)
  results=[]
  for u in sorted(urls,reverse=True)[:6]:
-  try:results.append(parse_betam(fetch(u,8_000_000),u))
+  try:
+   try:raw_report=fetch(u,8_000_000)
+   except (OSError,TimeoutError):raw_report=fetch(u,8_000_000)
+   results.append(parse_betam(raw_report,u))
   except Exception as e:status['candidates'].append({'url':u,'state':'rent-review-required','error':str(e)[:180]})
  if not results:
   status['rent']={'state':'review-required','reason':'BETAM fiyatları okunamadı; eski değerler korundu'};return
