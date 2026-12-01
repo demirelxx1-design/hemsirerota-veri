@@ -1,0 +1,31 @@
+name: HemşireRota public data update
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hr-public-data
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF reader
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Test parser
+        run: python3 -m unittest -v test_update.py
+      - name: Check and validate sources
+        run: python3 update.py
+      - name: Publish only data feed and status
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/feed.json public/status.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update public source data'
+            git push
+          fi
