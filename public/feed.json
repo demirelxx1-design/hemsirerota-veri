@@ -1,4 +1,24 @@
 {
   "schema": 1,
-  "periods": []
+  "periods": [],
+  "cpi": {
+    "period": "2026-10",
+    "annual": 29.77,
+    "monthly": 2.58,
+    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
+    "source": "TÜİK (TCMB resmî tablosu)"
+  },
+  "betam": {
+    "period": "2026-10",
+    "reportPeriod": "2026-11",
+    "unit": "TRY/m2",
+    "sqm": {
+      "Türkiye": 294.0,
+      "İstanbul": 460.0,
+      "Ankara": 292.3,
+      "İzmir": 327.3
+    },
+    "url": "https://betam.bahcesehir.edu.tr/2026/11/sahibindex-kiralik-konut-piyasasi-gorunumu-kasim-2026/",
+    "source": "BETAM / sahibindex"
+  }
 }

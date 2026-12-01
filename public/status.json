@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-01T11:18:36.271066+00:00",
+  "checked": "2026-12-01T12:05:58.370616+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
-      "sha256": "2aff860c08fb15332cbf9ab6ee669565aae811c9df50de3aee0a396caeb60842",
-      "state": "unchanged"
+      "sha256": "6280768b68ed2087b19099b383e2df5c6e03dd4daf7e2ad5eb3d05cb147c9e11",
+      "state": "changed"
     },
     "ÖSYM KPSS": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
@@ -18,24 +18,23 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "90b6469b3b1494ebae50488fb1a7f9eb94cb899a276ab95f7f8faad393f0c662",
-      "state": "unchanged"
+      "sha256": "4adc6fe496a2ab66f4b57c8c295e8deae0d1f0ce576ef5d3ee1c1b2c9c24190a",
+      "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "31831aaee7463009558c49ed1de4d4ef53f9e7c6b687c11c6e2391b686ac3ea3",
+      "sha256": "af63a82e92c34f777aefbfa177a9af18c83ffdcc36afe89cd6db916d6035393f",
       "state": "changed"
     },
     "BETAM": {
       "url": "https://betam.bahcesehir.edu.tr/",
       "sha256": "33bec3804ec9e84aabed4e9521eecfbf311ef20b8f980057f0536d03bc8b5959",
-      "state": "unreachable",
-      "error": "<urlopen error timed out>"
+      "state": "unchanged"
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "bbb1ee325d28d19e69040deff81cb9d9b8a8c097376942cec82b8e5c4713ba4f",
-      "state": "unchanged"
+      "sha256": "beacd3c01bc3b2c061974d8ab3fdd1bcbaaa59f01a49a8462e755d7151350bbf",
+      "state": "changed"
     },
     "Endeksa": {
       "url": "https://www.endeksa.com/",
@@ -50,12 +49,12 @@
     "TCMB TÜFE": {
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
       "sha256": "ea88aaf0c63d21f6697919abce91dd1ae46a2516004e9eb487369e13f510b863",
-      "state": "baseline"
+      "state": "unchanged"
     },
     "BETAM kira raporları": {
       "url": "https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/",
-      "state": "unreachable",
-      "error": "<urlopen error timed out>"
+      "sha256": "7034b7b66614ad09b9d80bd3e1b6443f1dde2167200a15fcb7335299cddab85a",
+      "state": "baseline"
     }
   },
   "candidates": [
@@ -63,16 +62,6 @@
       "url": "https://veriportali.tuik.gov.tr/tr/press/58291",
       "state": "cpi-review-required",
       "error": "TÜFE başlığı bulunamadı"
-    },
-    {
-      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
-      "state": "cpi-review-required",
-      "error": "TCMB oran biçimi değişmiş"
-    },
-    {
-      "url": "https://betam.bahcesehir.edu.tr/2026/11/sahibindex-kiralik-konut-piyasasi-gorunumu-kasim-2026/",
-      "state": "rent-review-required",
-      "error": "<urlopen error timed out>"
     }
   ],
   "osym": {
@@ -82,11 +71,19 @@
     "baseline": "2025/5"
   },
   "cpi": {
-    "state": "review-required",
-    "reason": "Kaynaklardan doğrulanmış oran okunamadı"
+    "state": "verified",
+    "period": "2026-10",
+    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri"
   },
   "rent": {
-    "state": "review-required",
-    "reason": "BETAM fiyatları okunamadı; eski değerler korundu"
+    "state": "verified",
+    "period": "2026-10",
+    "coverage": [
+      "Türkiye",
+      "İstanbul",
+      "Ankara",
+      "İzmir"
+    ],
+    "otherSources": "monitor-only"
   }
 }
