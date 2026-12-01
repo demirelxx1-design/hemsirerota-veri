@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-01T12:05:58.370616+00:00",
+  "checked": "2026-12-01T14:35:22.870430+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
       "sha256": "6280768b68ed2087b19099b383e2df5c6e03dd4daf7e2ad5eb3d05cb147c9e11",
-      "state": "changed"
+      "state": "unchanged"
     },
     "ÖSYM KPSS": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
@@ -18,12 +18,12 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "4adc6fe496a2ab66f4b57c8c295e8deae0d1f0ce576ef5d3ee1c1b2c9c24190a",
+      "sha256": "d9213fd71135a5c5e3493f2bb099229602e52ebf9098521ebc9264a4fa2e7a75",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "af63a82e92c34f777aefbfa177a9af18c83ffdcc36afe89cd6db916d6035393f",
+      "sha256": "6ac258417e53dcf3105478d4a8473f5f06717ffb11105106a9ab9f9de2a7c1cf",
       "state": "changed"
     },
     "BETAM": {
@@ -33,7 +33,7 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "beacd3c01bc3b2c061974d8ab3fdd1bcbaaa59f01a49a8462e755d7151350bbf",
+      "sha256": "3f723ac84d9ae465a8cb793a8c7b155b9cd6877c208a8f8ca2999350dd4a6156",
       "state": "changed"
     },
     "Endeksa": {
@@ -54,7 +54,7 @@
     "BETAM kira raporları": {
       "url": "https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/",
       "sha256": "7034b7b66614ad09b9d80bd3e1b6443f1dde2167200a15fcb7335299cddab85a",
-      "state": "baseline"
+      "state": "unchanged"
     }
   },
   "candidates": [
