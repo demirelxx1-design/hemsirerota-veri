@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-03T09:06:08.720931+00:00",
+  "checked": "2026-12-03T14:49:08.482844+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
-      "sha256": "c2cab5b9a16adb5c7992a62eb0e61ac8d508a29d595fd0de37842091055d07e4",
+      "sha256": "571e6aea7c344ced645edb19dd77f93af4884ab1604300cd1b67b82a49ebaf57",
       "state": "changed"
     },
     "ÖSYM KPSS": {
@@ -18,12 +18,12 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "ced5f491246ac95a3c4cfd548d41fe1a4aba3c1d30fdb767cf54beaff0df65d3",
+      "sha256": "aca630bbac93b3335ea5e574dddaf5ec813bd60bce145f8e0484aaf76d7273e2",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "b06bd6c5124b5e8ad3bdb1a0ada29cd35858f0afba31ac7d7b92d9a3b022d3b8",
+      "sha256": "1c7663e8bf1b1fec5e28522914a7583e90b7ecc5a2c95a0c6b31abd56b5e5d16",
       "state": "changed"
     },
     "BETAM": {
@@ -33,7 +33,7 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "71ce20426498372179c3f86f90312c09685f2dca49e5ab5c10d1dfa3236a9af5",
+      "sha256": "962617191e5cceec7fddae91781d52408c9bb161b6ca831bbc4ea83ec2977a76",
       "state": "changed"
     },
     "Endeksa": {
@@ -48,8 +48,8 @@
     },
     "TCMB TÜFE": {
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
-      "sha256": "ea88aaf0c63d21f6697919abce91dd1ae46a2516004e9eb487369e13f510b863",
-      "state": "unchanged"
+      "sha256": "f381704410a99641449b3ab4073cff7525ea9ea642964994dab09b47cf5a4254",
+      "state": "changed"
     },
     "BETAM kira raporları": {
       "url": "https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/",
@@ -72,7 +72,7 @@
   },
   "cpi": {
     "state": "verified",
-    "period": "2026-10",
+    "period": "2026-11",
     "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri"
   },
   "rent": {

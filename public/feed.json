@@ -2,9 +2,9 @@
   "schema": 1,
   "periods": [],
   "cpi": {
-    "period": "2026-10",
-    "annual": 29.77,
-    "monthly": 2.58,
+    "period": "2026-11",
+    "annual": 30.08,
+    "monthly": 1.11,
     "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
     "source": "TÜİK (TCMB resmî tablosu)"
   },
