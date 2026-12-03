@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-03T14:49:08.482844+00:00",
+  "checked": "2026-12-03T20:28:05.931461+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
       "sha256": "571e6aea7c344ced645edb19dd77f93af4884ab1604300cd1b67b82a49ebaf57",
-      "state": "changed"
+      "state": "unchanged"
     },
     "ÖSYM KPSS": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
@@ -18,12 +18,12 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "aca630bbac93b3335ea5e574dddaf5ec813bd60bce145f8e0484aaf76d7273e2",
+      "sha256": "623e597ec9b3bc864430ad44f0b78f0628131a6cd60756f128eb7f5c13919329",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "1c7663e8bf1b1fec5e28522914a7583e90b7ecc5a2c95a0c6b31abd56b5e5d16",
+      "sha256": "4d0297d7f865ff29027d728dc62db1e518138439335cdd814c08b32160f94e39",
       "state": "changed"
     },
     "BETAM": {
@@ -33,7 +33,7 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "962617191e5cceec7fddae91781d52408c9bb161b6ca831bbc4ea83ec2977a76",
+      "sha256": "a019d682daafea021b877ec2ca9121076849d32cea70ec5ce1c6b5b6f67a7d1c",
       "state": "changed"
     },
     "Endeksa": {
@@ -43,13 +43,13 @@
     },
     "HEP-SEN": {
       "url": "https://hepsen.org.tr/",
-      "sha256": "ed609443402cadeebe885dfe31b075bb35cc23eee7583476ffd809c1270cb576",
-      "state": "unchanged"
+      "sha256": "59268e483204b69c0950f78d0c49ec62d93036be3b186e191e77fbb35cf09649",
+      "state": "changed"
     },
     "TCMB TÜFE": {
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
       "sha256": "f381704410a99641449b3ab4073cff7525ea9ea642964994dab09b47cf5a4254",
-      "state": "changed"
+      "state": "unchanged"
     },
     "BETAM kira raporları": {
       "url": "https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/",
