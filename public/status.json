@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-09T14:14:52.440052+00:00",
+  "checked": "2026-12-09T19:32:04.693851+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
@@ -18,12 +18,12 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "4de8f2f38c2944d82ddf4bee5ad1af1853a421a7adb3e6fc92e36c472f0f7403",
+      "sha256": "58671e7ff641654654a9ad56cf290c91cc362439f4f815e1b9af61752bffe922",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "34eb210a2b4475f8e65c07cb3ca5280409e6959cfc99164844240bcc65ed9d6b",
+      "sha256": "e06bef4a5901cdab342a6e94fd08aaeb4474fcd24137a01b8d7704de32e11666",
       "state": "changed"
     },
     "BETAM": {
@@ -33,7 +33,7 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "ea754a9de5e66a87053773ea1a7add96a1eeed037681d10c38cd2ea52c742c5b",
+      "sha256": "93cb31dd8a7b998eb00b99c9b6e60dd3069b9b5a786688a1e5cb0a97e68f90fd",
       "state": "changed"
     },
     "Endeksa": {
