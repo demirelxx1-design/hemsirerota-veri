@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-10T08:38:46.838813+00:00",
+  "checked": "2026-12-10T14:21:15.213447+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
-      "sha256": "9d8e5f77dd413e0dd6351d4d01752b48b8ebf06130eae422c5230c70438f35b2",
+      "sha256": "1f3d19ca6c5126ee82ec0144be5e971cc6cd45f9d64a05fa18ba70ec0ba54afe",
       "state": "changed"
     },
     "ÖSYM KPSS": {
@@ -18,22 +18,22 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "c8599364573224e159f2f573d278e9194c3dd60acc9036def9dae17abfb9bad7",
+      "sha256": "140366703bdaac1853991676eb4b4b131f4914b9991d185a8b766fe2b93edd7c",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "f5ac135583d9c375a2bc63061f3b7cf565df34902aa5f1d6885e005903cac2b1",
+      "sha256": "6d02f81100c24e04bb29746d931b19e3dbab7bfc41536bdb927ffa93d25d4d79",
       "state": "changed"
     },
     "BETAM": {
       "url": "https://betam.bahcesehir.edu.tr/",
       "sha256": "f0988e6089ed2eb5ea5996aad558d608754085edaa3cd5bc86f365dfe90217ac",
-      "state": "changed"
+      "state": "unchanged"
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "8ca62ec37f46bc9e405c5a3ce4a9789154f46d513fbc3dc90f10638bbda5f2f0",
+      "sha256": "f2ec8765c8e9406b0aa725818acc7ce4dca89f4eb3eb53b7ccd7d68342ebc182",
       "state": "changed"
     },
     "Endeksa": {
@@ -54,7 +54,7 @@
     "BETAM kira raporları": {
       "url": "https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/",
       "sha256": "25b3caae91c290e5aa63b6865ce76e30f0fcb7b0a61f6ef0a53cd57c56500ffa",
-      "state": "changed"
+      "state": "unchanged"
     }
   },
   "candidates": [
