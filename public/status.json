@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-11T14:07:30.753415+00:00",
+  "checked": "2026-12-11T19:53:40.875810+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
@@ -18,12 +18,12 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "91bab0c9ee030a981bda3130cbae446d4147b3b810f5e99c094fd0af12555fe8",
+      "sha256": "f0e3230cc27a9c90cf824e4b9a763f8e3fea9617138e9dbe48097b4b1ecd6e0d",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "b9984e4026012f0a1e39650189ae21590bc376256d0f93fb0f03e7edc63844b7",
+      "sha256": "84c5730adc90459c3281977ac4b728b397949b7d5d03282bc79139064e1fa890",
       "state": "changed"
     },
     "BETAM": {
@@ -33,7 +33,7 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "b3f19c4618ce90e6c11635ab5f62ba98c6434cdcdb118b779923cae9129a8a11",
+      "sha256": "83158266f1f0fe57344909c45fa44e38fe879fb1e426e2c4560e625bcca72312",
       "state": "changed"
     },
     "Endeksa": {
@@ -44,8 +44,7 @@
     "HEP-SEN": {
       "url": "https://hepsen.org.tr/",
       "sha256": "59268e483204b69c0950f78d0c49ec62d93036be3b186e191e77fbb35cf09649",
-      "state": "unreachable",
-      "error": "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+      "state": "unchanged"
     },
     "TCMB TÜFE": {
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
