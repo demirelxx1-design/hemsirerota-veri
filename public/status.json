@@ -1,27 +1,24 @@
 {
-  "checked": "2026-12-17T07:28:36.185211+00:00",
+  "checked": "2026-12-17T13:26:02.727512+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
-      "sha256": "489b14c3b83a0a81690f45b6d9e6aeb212925590b2f39d16172f18ec5d204bf2",
-      "state": "unreachable",
-      "error": "The read operation timed out"
+      "sha256": "94e6be9b0e9c3469ca2a4981a35abec5ec58d96c88d712876acce20d1bf398b9",
+      "state": "changed"
     },
     "ÖSYM KPSS": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
-      "sha256": "9be027e438b90394a5899548b8b060e7dc1fe09a3e952e7ec6314341703f0641",
-      "state": "unreachable",
-      "error": "The read operation timed out"
+      "sha256": "7045c7bdab984d3afc07813d664c5e8bb03ef890fe5ea6e76384312a3c8061d6",
+      "state": "changed"
     },
     "ÖSYM sayısal bilgiler": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Menu/341",
-      "sha256": "847c823efe9dd9bff1f0baf88b8722b9dde59b98562610f832a33804da5e72a9",
-      "state": "unreachable",
-      "error": "The read operation timed out"
+      "sha256": "d09891fe76f23f095f84abb47eb57049f55dbfc8855632d0f62aabf74ee05094",
+      "state": "changed"
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "80658103657fdaef31209baa7cf858f89180835f9cefa0036a9b3c7f3942441d",
+      "sha256": "10b8a8e46aa41e96ad6f3a25611e85ee6afadfcabdd92899ad5e4c3a2f2a03e8",
       "state": "changed"
     },
     "TÜİK": {
@@ -36,7 +33,7 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "7492a36b132af0b4bdfaf035b56842cc92e5bf6eefb58b40f9089d916f3aed20",
+      "sha256": "4aecbdf1a85583ff3543a7579a9b6bf1f474693dc800f00a51ed9e64b21579a8",
       "state": "changed"
     },
     "Endeksa": {
