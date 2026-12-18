@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-18T01:28:03.378782+00:00",
+  "checked": "2026-12-18T07:33:06.099183+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
@@ -18,7 +18,7 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "0159a4fe3e3d1a88448bcdf23fc5c6bcd301b2efacae9f3d172491b1805e9917",
+      "sha256": "cacfa80b62de4d5fd08c79cbb2d25706067739fdfe2760f43658e519358a8478",
       "state": "changed"
     },
     "TÜİK": {
@@ -33,7 +33,7 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "5b0716d1f18bd5de7fa9f9b738293666c32a6fc02e6f9323bb57fd39cd807f62",
+      "sha256": "90cbf9346e9a4cf12150a74c863f7fb36af1246b99472f34bd89c4eb1e3ab86f",
       "state": "changed"
     },
     "Endeksa": {
@@ -48,8 +48,8 @@
     },
     "TCMB TÜFE": {
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
-      "sha256": "f381704410a99641449b3ab4073cff7525ea9ea642964994dab09b47cf5a4254",
-      "state": "unchanged"
+      "sha256": "445163d2b9e9b1e9ca028257b9b63f7caaf279fbbb26050e1a5184649964447e",
+      "state": "changed"
     },
     "BETAM kira raporları": {
       "url": "https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/",
