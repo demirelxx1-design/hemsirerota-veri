@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-18T07:33:06.099183+00:00",
+  "checked": "2026-12-18T13:20:40.974482+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
-      "sha256": "94e6be9b0e9c3469ca2a4981a35abec5ec58d96c88d712876acce20d1bf398b9",
-      "state": "unchanged"
+      "sha256": "ba0b55cb88151ebd29bbbfcd20a6bd5a238918b892218b6a5e3357d028f1203c",
+      "state": "changed"
     },
     "ÖSYM KPSS": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
@@ -18,13 +18,13 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "cacfa80b62de4d5fd08c79cbb2d25706067739fdfe2760f43658e519358a8478",
+      "sha256": "6199cf4dae8367e7893d886281f24057256b4d44cbd42c442bfe85e29705179c",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "f355c07753a9793049f3dbb4c9355b3d7e1452270c880c0aa77afa3ce32c31c2",
-      "state": "unchanged"
+      "sha256": "839f825bf5bdcfc509d561d2f3ddef812269039cca469f65dc73719cc99f175c",
+      "state": "changed"
     },
     "BETAM": {
       "url": "https://betam.bahcesehir.edu.tr/",
@@ -33,7 +33,7 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "90cbf9346e9a4cf12150a74c863f7fb36af1246b99472f34bd89c4eb1e3ab86f",
+      "sha256": "02fbe96686764a6d72ba7e45d94621ef820bafe32d4c17c72019147bb58b2cb7",
       "state": "changed"
     },
     "Endeksa": {
@@ -49,7 +49,7 @@
     "TCMB TÜFE": {
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
       "sha256": "445163d2b9e9b1e9ca028257b9b63f7caaf279fbbb26050e1a5184649964447e",
-      "state": "changed"
+      "state": "unchanged"
     },
     "BETAM kira raporları": {
       "url": "https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/",
