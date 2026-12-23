@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-23T13:28:41.729255+00:00",
+  "checked": "2026-12-23T19:20:04.237935+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
-      "sha256": "b7fc0fc469625d25fd4898cc750883fa91e60ef6528ffeefd11f51a94247d69e",
+      "sha256": "94e6be9b0e9c3469ca2a4981a35abec5ec58d96c88d712876acce20d1bf398b9",
       "state": "changed"
     },
     "ÖSYM KPSS": {
@@ -18,12 +18,12 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "7e81149af2f22b7e4dff0b00895ae702c21f79e4056eb161150d5aedfdf36946",
+      "sha256": "642849fcb117b390b3b9a7688a187a53f66ac6ec4df0bf59ed8dc336a9f78f37",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "152592687238a45967c428ed22bea396843620a63f594e0d44640455ab385e6e",
+      "sha256": "b93aa777a70c95e8f4b6a4914c10751c83af8c515a6be885be2d509e0e34c9e6",
       "state": "changed"
     },
     "BETAM": {
@@ -33,7 +33,7 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "a48ab3cf8fa031c01aeb4fce2e238d7a78b624d18f4bb4aad167c08157a024b2",
+      "sha256": "ff24d699e58bfc0dd3100877e07bb44f405a449a3d6ee0a8ca8228b22ae55ed3",
       "state": "changed"
     },
     "Endeksa": {
