@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-24T13:28:16.971976+00:00",
+  "checked": "2026-12-24T19:14:21.973785+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
       "sha256": "ffa53f90fcb2daf09e68bfa98bf9fd9c4dfa03fb19dd8f5a51d819181a16050b",
-      "state": "changed"
+      "state": "unchanged"
     },
     "ÖSYM KPSS": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
@@ -18,12 +18,12 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "1e150d833e8b795b1a759b4fed5f1b76f10065542b89336d9491c0e20a1d27e0",
+      "sha256": "c288da52a1921be47d43c43c18dbdb065a30733c626324179c44ad8b94243f45",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "802729259fa13403abd6a94f95ad412b248d8e63ad8e95b968722d21848f9930",
+      "sha256": "5166d963ee8ef43f7f6b036005c901db4da4e37b2443cbdcf9234a336460d179",
       "state": "changed"
     },
     "BETAM": {
@@ -33,13 +33,13 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "bcdc3a6fbe98aba4966179d865703a70ad3c525da839a63bf6d3d10f272dd370",
+      "sha256": "7139cf50afbe0b80b604a2683e4918002897e443b4525c1083c2e81621b478b7",
       "state": "changed"
     },
     "Endeksa": {
       "url": "https://www.endeksa.com/",
       "sha256": "a273fcd71e686aecdf40be703eac1089725773a1f98e44d49783730b59797404",
-      "state": "changed"
+      "state": "unchanged"
     },
     "HEP-SEN": {
       "url": "https://hepsen.org.tr/",
