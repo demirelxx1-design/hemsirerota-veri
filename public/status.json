@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-23T19:20:04.237935+00:00",
+  "checked": "2026-12-24T01:32:11.780664+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
       "sha256": "94e6be9b0e9c3469ca2a4981a35abec5ec58d96c88d712876acce20d1bf398b9",
-      "state": "changed"
+      "state": "unchanged"
     },
     "ÖSYM KPSS": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
@@ -18,12 +18,12 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "642849fcb117b390b3b9a7688a187a53f66ac6ec4df0bf59ed8dc336a9f78f37",
+      "sha256": "006b965a2d8a516cee806ade8a10e66ed0a0805fa57afea580338093ed3309c7",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "b93aa777a70c95e8f4b6a4914c10751c83af8c515a6be885be2d509e0e34c9e6",
+      "sha256": "9d09b923bc7e4bb07ce205bddc1f1cf1dd7bd38d0ad0da5934a8937abb53788a",
       "state": "changed"
     },
     "BETAM": {
@@ -33,7 +33,7 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "ff24d699e58bfc0dd3100877e07bb44f405a449a3d6ee0a8ca8228b22ae55ed3",
+      "sha256": "76d27fe670b249c2754db0e6374cdf8d013e02943c67369cbcfb54765ba54f85",
       "state": "changed"
     },
     "Endeksa": {
@@ -49,7 +49,8 @@
     "TCMB TÜFE": {
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
       "sha256": "445163d2b9e9b1e9ca028257b9b63f7caaf279fbbb26050e1a5184649964447e",
-      "state": "unchanged"
+      "state": "unreachable",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
     },
     "BETAM kira raporları": {
       "url": "https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/",
@@ -62,6 +63,11 @@
       "url": "https://veriportali.tuik.gov.tr/tr/press/58291",
       "state": "cpi-review-required",
       "error": "TÜFE başlığı bulunamadı"
+    },
+    {
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
+      "state": "cpi-review-required",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
     }
   ],
   "osym": {
@@ -71,9 +77,8 @@
     "baseline": "2025/5"
   },
   "cpi": {
-    "state": "verified",
-    "period": "2026-11",
-    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri"
+    "state": "review-required",
+    "reason": "Kaynaklardan doğrulanmış oran okunamadı"
   },
   "rent": {
     "state": "verified",
