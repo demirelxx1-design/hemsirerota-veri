@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-24T07:37:54.820058+00:00",
+  "checked": "2026-12-24T13:28:16.971976+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
-      "sha256": "a003a326794e8a7816540a7196a3b9011a1634b9bb72d252e8e9853489567b3c",
+      "sha256": "ffa53f90fcb2daf09e68bfa98bf9fd9c4dfa03fb19dd8f5a51d819181a16050b",
       "state": "changed"
     },
     "ÖSYM KPSS": {
@@ -18,12 +18,12 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "8b7b18e8f96959240218d28666612390dc0a96c0c677d0e39553247396164ecf",
+      "sha256": "1e150d833e8b795b1a759b4fed5f1b76f10065542b89336d9491c0e20a1d27e0",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "752caf610e87c111e36b48aac8e9340337e2bcf192325850e2f62df03242b39e",
+      "sha256": "802729259fa13403abd6a94f95ad412b248d8e63ad8e95b968722d21848f9930",
       "state": "changed"
     },
     "BETAM": {
@@ -33,13 +33,13 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "72e38a973287aa59602e0a1a78267e2cb3d8726831deead1d5f95381663e551b",
+      "sha256": "bcdc3a6fbe98aba4966179d865703a70ad3c525da839a63bf6d3d10f272dd370",
       "state": "changed"
     },
     "Endeksa": {
       "url": "https://www.endeksa.com/",
-      "sha256": "230994a966db95c2dd18cc0c62fab3d1beaf59530974faa06ca76f75ca4ffa02",
-      "state": "unchanged"
+      "sha256": "a273fcd71e686aecdf40be703eac1089725773a1f98e44d49783730b59797404",
+      "state": "changed"
     },
     "HEP-SEN": {
       "url": "https://hepsen.org.tr/",
@@ -49,8 +49,7 @@
     "TCMB TÜFE": {
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
       "sha256": "445163d2b9e9b1e9ca028257b9b63f7caaf279fbbb26050e1a5184649964447e",
-      "state": "unreachable",
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+      "state": "unchanged"
     },
     "BETAM kira raporları": {
       "url": "https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/",
@@ -63,11 +62,6 @@
       "url": "https://veriportali.tuik.gov.tr/tr/press/58291",
       "state": "cpi-review-required",
       "error": "TÜFE başlığı bulunamadı"
-    },
-    {
-      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
-      "state": "cpi-review-required",
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
     }
   ],
   "osym": {
@@ -77,8 +71,9 @@
     "baseline": "2025/5"
   },
   "cpi": {
-    "state": "review-required",
-    "reason": "Kaynaklardan doğrulanmış oran okunamadı"
+    "state": "verified",
+    "period": "2026-11",
+    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri"
   },
   "rent": {
     "state": "verified",
