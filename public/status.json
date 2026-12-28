@@ -1,29 +1,29 @@
 {
-  "checked": "2026-12-28T13:34:37.787401+00:00",
+  "checked": "2026-12-28T19:17:21.480612+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
       "sha256": "a7b1dc3469bfd1de6c4f775813ebc2a0299fb793827acaa3c9594b47d348651b",
-      "state": "changed"
+      "state": "unchanged"
     },
     "ÖSYM KPSS": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
       "sha256": "db73743f6136cfe0626fe6acc0a8807e9d919ada3a2ecd2d79d97f81ed904447",
-      "state": "changed"
+      "state": "unchanged"
     },
     "ÖSYM sayısal bilgiler": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Menu/341",
       "sha256": "718b763eec52a2181dee6ccda1896beae5202cbae4b4bb470f9c030719908f28",
-      "state": "changed"
+      "state": "unchanged"
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "b37e1a0a76e3c0df7c005f9b51cb884335f70ef967c11fc7e2294b6bf9410c90",
+      "sha256": "221b37a847dfaef26b6f3b9c52939643603c8c87df438f88663b7338ec1628bd",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "4f7792909818871a0c8b6c42da2a5cf825f5c5beb94b0bfa2e7d4c5a10735b1a",
+      "sha256": "ef039f439cf96231f6218ce222785fd81916ea5fcb3a33a9b9ab8d8eaa8a4983",
       "state": "changed"
     },
     "BETAM": {
@@ -33,7 +33,7 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "419c2d0d5969f26f56c205232b171df1f90ff7727cc8a05cd0fb309da03e34a1",
+      "sha256": "d3953bb27df6ed51cb52398f96a4d3e3a49c7b49281c81f1b34dfbbc04f72516",
       "state": "changed"
     },
     "Endeksa": {
