@@ -1,15 +1,15 @@
 {
-  "checked": "2026-12-30T07:38:05.569112+00:00",
+  "checked": "2026-12-30T13:25:40.903991+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
-      "sha256": "a662cc031e43ed36f6f94bb1c398aa5ea62e14d2767e3d884c52e868b7249776",
-      "state": "unchanged"
+      "sha256": "2098c301645fd34f6de951f5342dafd7558e72882fa8e501edd85878656f79ee",
+      "state": "changed"
     },
     "ÖSYM KPSS": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
-      "sha256": "20b8859f9f604f87c252d8f2f53fd67ec07d89ade07cafdeb64e02eefd40266a",
-      "state": "unchanged"
+      "sha256": "c8ef747d7d96ce11605c04796aef604a9d9d841d38fe17ac8ab99c6cab4de6ff",
+      "state": "changed"
     },
     "ÖSYM sayısal bilgiler": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Menu/341",
@@ -18,12 +18,12 @@
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "f07b5afb539062798a4e446309d88372ed1a8d21c86044588bb4e20666557ba1",
+      "sha256": "f58a3283e374301997a697c78e1f334baff1b51e1a82ae591a07062eab91f4ab",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "410a3b05ef5347b5e14362199f6985837cf213ef6051c319ef6aebadd68eb3c8",
+      "sha256": "a361d3c13eaff07a385336017d18bbc2b3a52b8b8ab9bfb9cde04bcce7070e89",
       "state": "changed"
     },
     "BETAM": {
@@ -33,13 +33,13 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "16f345f804704153840f3bb3575e915ae32fbe9ce36b4373a706aba89d82c967",
+      "sha256": "3f96f13f85c672fc93f562255a794bb1bd60970ab8258511f68fc664f3ec5620",
       "state": "changed"
     },
     "Endeksa": {
       "url": "https://www.endeksa.com/",
-      "sha256": "a273fcd71e686aecdf40be703eac1089725773a1f98e44d49783730b59797404",
-      "state": "unchanged"
+      "sha256": "5abff752ca06f989ce7a07ad6550aafeb0d90b1c0762bf2fc7c0a02b7c0bfab9",
+      "state": "changed"
     },
     "HEP-SEN": {
       "url": "https://hepsen.org.tr/",
