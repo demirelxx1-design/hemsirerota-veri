@@ -1,29 +1,29 @@
 {
-  "checked": "2026-12-31T13:25:20+00:00",
+  "checked": "2026-12-31T23:46:22.881416+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
-      "sha256": "5f3a3bed301e59f63d79a8c753f50a00a40e1eb1008d8c834d19c8eec5fb0fef",
-      "state": "unchanged"
+      "sha256": "1ecaea5d0283487103edf5e7d463c813860ed34bf9595888836113fb91d50449",
+      "state": "changed"
     },
     "ÖSYM KPSS": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
-      "sha256": "c8ef747d7d96ce11605c04796aef604a9d9d841d38fe17ac8ab99c6cab4de6ff",
-      "state": "unchanged"
+      "sha256": "a40fdb17d9354a92e862eab3e2b66a226755e422c4ebce3fa7f3f3f3e6613a55",
+      "state": "changed"
     },
     "ÖSYM sayısal bilgiler": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Menu/341",
-      "sha256": "96b1f41e5628a85b89f45b3e02a71fd74c4953c6d5f19e2d681d33cc4c5da157",
-      "state": "unchanged"
+      "sha256": "bd183de0959dd1cdcd5d1aa6ea485c30da56ba0849decfbfcb40d186f7cc30ac",
+      "state": "changed"
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "0493a919b45fc97a0f595c617c5bdfabf523c1524cfc3e950cca5477efb150e6",
+      "sha256": "6ecd919af087837b5891a7e0239fa35e576061cc83eb4a3e9303573cbdf928d9",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "f118dcb6c6c25b494af398e699b96b26b592561d49c639c4bc6f350fa9d72214",
+      "sha256": "7063922d7ad5279461a1f93d8a9f514fca392dd72202eccf68d8fac7204c8d82",
       "state": "changed"
     },
     "BETAM": {
@@ -33,13 +33,13 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "6a0e1d18cc747e3af516d532e9dc6b7d1b04c068e7ee9312d7849bbb5bcf9463",
+      "sha256": "4100393fb2234d53fac9a5244da3aa8c7f91e842d68f437c8ca8c54c8cf571d2",
       "state": "changed"
     },
     "Endeksa": {
       "url": "https://www.endeksa.com/",
-      "sha256": "5abff752ca06f989ce7a07ad6550aafeb0d90b1c0762bf2fc7c0a02b7c0bfab9",
-      "state": "unchanged"
+      "sha256": "285121be63561baf650e613e8c8380bb47dd069aeb448f3727595e3deb216ee8",
+      "state": "changed"
     },
     "HEP-SEN": {
       "url": "https://hepsen.org.tr/",
@@ -48,8 +48,8 @@
     },
     "TCMB TÜFE": {
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
-      "sha256": "445163d2b9e9b1e9ca028257b9b63f7caaf279fbbb26050e1a5184649964447e",
-      "state": "unchanged"
+      "sha256": "566042f1e29ce19a761824b4c820856d2575bc7efd0ddf4ca906b7ff5c372528",
+      "state": "changed"
     },
     "BETAM kira raporları": {
       "url": "https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/",
