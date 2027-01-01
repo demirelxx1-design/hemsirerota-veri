@@ -1,29 +1,29 @@
 {
-  "checked": "2026-12-31T23:46:22.881416+00:00",
+  "checked": "2027-01-01T07:21:00.836288+00:00",
   "sources": {
     "ÖSYM": {
       "url": "https://www.osym.gov.tr/",
       "sha256": "1ecaea5d0283487103edf5e7d463c813860ed34bf9595888836113fb91d50449",
-      "state": "changed"
+      "state": "unchanged"
     },
     "ÖSYM KPSS": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
       "sha256": "a40fdb17d9354a92e862eab3e2b66a226755e422c4ebce3fa7f3f3f3e6613a55",
-      "state": "changed"
+      "state": "unchanged"
     },
     "ÖSYM sayısal bilgiler": {
       "url": "https://www.osym.gov.tr/SinavGrubu/Menu/341",
       "sha256": "bd183de0959dd1cdcd5d1aa6ea485c30da56ba0849decfbfcb40d186f7cc30ac",
-      "state": "changed"
+      "state": "unchanged"
     },
     "YHGM": {
       "url": "https://yhgm.saglik.gov.tr/",
-      "sha256": "6ecd919af087837b5891a7e0239fa35e576061cc83eb4a3e9303573cbdf928d9",
+      "sha256": "79991ba90d484cb5f88ed9cc9d0ba5478a98e4081c0435bbfe6cc9e14ac92c68",
       "state": "changed"
     },
     "TÜİK": {
       "url": "https://veriportali.tuik.gov.tr/bulten/",
-      "sha256": "7063922d7ad5279461a1f93d8a9f514fca392dd72202eccf68d8fac7204c8d82",
+      "sha256": "1aed58f059b698113d0ac7e64eb26337e56cfcbfb8bb0bd153aeca88b3acf1fd",
       "state": "changed"
     },
     "BETAM": {
@@ -33,13 +33,13 @@
     },
     "AtamaRehberi": {
       "url": "https://atamarehberi.com/atama-puanlari/hemsire/",
-      "sha256": "4100393fb2234d53fac9a5244da3aa8c7f91e842d68f437c8ca8c54c8cf571d2",
+      "sha256": "7bd835e13e3a176dd86f17d7095e02f1820d0a296c27bc0b2ab8096591155ad3",
       "state": "changed"
     },
     "Endeksa": {
       "url": "https://www.endeksa.com/",
       "sha256": "285121be63561baf650e613e8c8380bb47dd069aeb448f3727595e3deb216ee8",
-      "state": "changed"
+      "state": "unchanged"
     },
     "HEP-SEN": {
       "url": "https://hepsen.org.tr/",
@@ -49,7 +49,7 @@
     "TCMB TÜFE": {
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/istatistikler/enflasyon%2Bverileri",
       "sha256": "566042f1e29ce19a761824b4c820856d2575bc7efd0ddf4ca906b7ff5c372528",
-      "state": "changed"
+      "state": "unchanged"
     },
     "BETAM kira raporları": {
       "url": "https://betam.bahcesehir.edu.tr/kategori/ekonomik-arastirmalar/yayinlar/kiralik-konut-piyasasi-gorunumu/",
